@@ -1,6 +1,6 @@
 pipeline {
     agent {
-        label 'AWS_EC2'  // Your EC2 node label in Jenkins
+        label 'AWS_EC2_Big_node'  // Your EC2 node label in Jenkins
     }
     
     environment {
