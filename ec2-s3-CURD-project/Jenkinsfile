@@ -74,7 +74,7 @@ pipeline {
             steps {
                 echo '🔍 Running code quality checks...'
                 sh '''
-                    source ${VENV_PATH}/bin/activate
+                    . ${VENV_PATH}/bin/activate
                     
                     # Install linting tools
                     pip install flake8 black isort
@@ -98,7 +98,7 @@ pipeline {
             steps {
                 echo '🧪 Running unit tests...'
                 sh '''
-                    source ${VENV_PATH}/bin/activate
+                    . ${VENV_PATH}/bin/activate
                     
                     # Set test environment
                     export TESTING=true
@@ -135,7 +135,7 @@ pipeline {
             steps {
                 echo '🔗 Running integration tests...'
                 sh '''
-                    source ${VENV_PATH}/bin/activate
+                    . ${VENV_PATH}/bin/activate
                     
                     # Start the Flask app in background for testing
                     export FLASK_DEBUG=false
@@ -177,7 +177,7 @@ pipeline {
             steps {
                 echo '📤 Testing file upload to S3...'
                 sh '''
-                    source ${VENV_PATH}/bin/activate
+                    . ${VENV_PATH}/bin/activate
                     
                     # Start the Flask app in background
                     export FLASK_DEBUG=false
