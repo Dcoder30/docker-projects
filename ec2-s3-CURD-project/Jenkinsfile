@@ -105,6 +105,7 @@ pipeline {
                     export SECRET_KEY=test-secret-key
                     
                     # Run pytest with coverage
+                    cd ec2-s3-CURD-project
                     pytest tests/ -v \
                         --cov=app \
                         --cov-report=xml:coverage.xml \
@@ -140,7 +141,8 @@ pipeline {
                     # Start the Flask app in background for testing
                     export FLASK_DEBUG=false
                     export PORT=5001
-                    
+
+                    cd ec2-s3-CURD-project
                     python app.py &
                     APP_PID=$!
                     
