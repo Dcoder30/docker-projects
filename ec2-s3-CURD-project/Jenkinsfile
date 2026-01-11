@@ -55,8 +55,8 @@ pipeline {
                     # Create virtual environment
                     python3 -m venv ${VENV_PATH}
                     
-                    # Activate and upgrade pip
-                    source ${VENV_PATH}/bin/activate
+                    # Activate and upgrade pip - also changed source to . for posix and Jenkinfile shell format
+                    . ${VENV_PATH}/bin/activate
                     pip install --upgrade pip
                     
                     # Install dependencies
