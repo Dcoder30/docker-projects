@@ -58,8 +58,9 @@ pipeline {
                     # Activate and upgrade pip - also changed source to . for posix and Jenkinfile shell format
                     . ${VENV_PATH}/bin/activate
                     pip install --upgrade pip
-                    
+                    pwd
                     # Install dependencies
+                    cd ec2-s3-CURD-project
                     pip install -r requirements.txt
                     
                     echo "Python version: $(python --version)"
