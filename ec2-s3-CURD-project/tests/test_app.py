@@ -12,7 +12,7 @@ from moto import mock_aws
 # Set test environment variables before importing app
 os.environ['AWS_ACCESS_KEY_ID'] = 'testing'
 os.environ['AWS_SECRET_ACCESS_KEY'] = 'testing'
-os.environ['AWS_REGION'] = 'us-east-1'
+os.environ['AWS_REGION'] = 'ap-south-1'
 os.environ['S3_BUCKET_NAME'] = 'test-bucket'
 os.environ['SECRET_KEY'] = 'test-secret-key'
 
@@ -28,8 +28,7 @@ def client():
         yield client
 
 
-@pytest.fixture
-def mock_s3():
+@pytest.fixture(autouse=True):
     """Create a mock S3 bucket for testing"""
     with mock_aws():
         s3 = boto3.client('s3', region_name='us-east-1')
