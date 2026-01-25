@@ -117,11 +117,14 @@ pipeline {
             post {
                 always {
                     // Publish test results
-                    junit allowEmptyResults: true, testResults: 'test-results.xml'
-                    
-                    // Archive coverage report
-                    archiveArtifacts artifacts: 'htmlcov/**/*', allowEmptyArchive: true
-                    archiveArtifacts artifacts: 'coverage.xml', allowEmptyArchive: true
+                    junit allowEmptyResults: true,
+                          testResults: 'ec2-s3-CURD-project/test-results.xml'
+
+                    archiveArtifacts artifacts: 'ec2-s3-CURD-project/htmlcov/**/*',
+                         allowEmptyArchive: true
+
+                    archiveArtifacts artifacts: 'ec2-s3-CURD-project/coverage.xml',
+                         allowEmptyArchive: true
                 }
             }
         }
