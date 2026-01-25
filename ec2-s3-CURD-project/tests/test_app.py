@@ -7,7 +7,7 @@ import os
 from io import BytesIO
 from unittest.mock import patch, MagicMock
 import boto3
-from moto import @mock_s3
+from moto import mock_s3
 
 # Set test environment variables before importing app
 os.environ['AWS_ACCESS_KEY_ID'] = 'testing'
@@ -31,7 +31,7 @@ def client():
 @pytest.fixture
 def mock_s3():
     """Create a mock S3 bucket for testing"""
-    with mock_aws():
+    with mock_s3():
         s3 = boto3.client('s3', region_name='us-east-1')
         s3.create_bucket(Bucket='test-bucket')
         yield s3
