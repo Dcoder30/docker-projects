@@ -29,6 +29,7 @@ def client():
 
 
 @pytest.fixture(autouse=True)
+def mock_s3():
     """Create a mock S3 bucket for testing"""
     with mock_aws():
         s3 = boto3.client('s3', region_name='us-east-1')
