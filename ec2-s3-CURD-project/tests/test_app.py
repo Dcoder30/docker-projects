@@ -7,7 +7,7 @@ import os
 from io import BytesIO
 from unittest.mock import patch, MagicMock
 import boto3
-from moto import mock_aws
+from moto import @mock_s3
 
 # Set test environment variables before importing app
 os.environ['AWS_ACCESS_KEY_ID'] = 'testing'
@@ -97,7 +97,7 @@ class TestHealthEndpoints:
         assert data['service'] == 'S3 Image Manager'
         assert 'timestamp' in data
     
-    @mock_aws
+    @mock_s3
     def test_health_s3_endpoint_healthy(self, client):
         """Test the /health/s3 endpoint when S3 is accessible"""
         # Create mock bucket
@@ -157,7 +157,7 @@ class TestUploadRoute:
         assert response.status_code == 200
         assert b'Invalid file type' in response.data
     
-    @mock_aws
+    @mock_s3
     def test_upload_valid_file(self, client):
         """Test successful file upload"""
         # Create mock bucket
@@ -184,7 +184,7 @@ class TestUploadRoute:
 class TestAPIEndpoints:
     """Tests for API endpoints"""
     
-    @mock_aws
+    @mock_s3
     def test_api_images_empty(self, client):
         """Test API images endpoint with empty bucket"""
         s3 = boto3.client('s3', region_name='us-east-1')
@@ -196,7 +196,7 @@ class TestAPIEndpoints:
         assert data['count'] == 0
         assert data['images'] == []
     
-    @mock_aws
+    @mock_s3
     def test_api_images_with_files(self, client):
         """Test API images endpoint with files in bucket"""
         s3 = boto3.client('s3', region_name='us-east-1')
@@ -231,7 +231,7 @@ class TestAPIEndpoints:
 class TestDeleteRoute:
     """Tests for delete functionality"""
     
-    @mock_aws
+    @mock_s3
     def test_delete_file(self, client):
         """Test deleting a file from S3"""
         s3 = boto3.client('s3', region_name='us-east-1')
@@ -245,7 +245,7 @@ class TestDeleteRoute:
         objects = s3.list_objects_v2(Bucket='test-bucket')
         assert 'Contents' not in objects or len(objects['Contents']) == 0
     
-    @mock_aws
+    @mock_s3
     def test_api_delete_file(self, client):
         """Test API delete endpoint"""
         s3 = boto3.client('s3', region_name='us-east-1')
@@ -261,7 +261,7 @@ class TestDeleteRoute:
 class TestDownloadRoute:
     """Tests for download functionality"""
     
-    @mock_aws
+    @mock_s3
     def test_download_file(self, client):
         """Test downloading a file from S3"""
         s3 = boto3.client('s3', region_name='us-east-1')
