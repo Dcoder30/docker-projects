@@ -4,7 +4,7 @@ pipeline {
     }
     
     environment {
-        // AWS settings (using IAM Role - no access keys needed!)
+        // AWS settings (using IAM Role - no access keys needed!!!)
         AWS_REGION = 'ap-south-1'
         //S3_BUCKET_NAME = credentials('s3-bucket-name')
         S3_BUCKET_NAME = "s3-access-web"
